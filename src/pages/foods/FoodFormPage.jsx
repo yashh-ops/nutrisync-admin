@@ -11,7 +11,7 @@ import { Input } from '../../components/ui/Input.jsx';
 import { Select } from '../../components/ui/Select.jsx';
 import { Skeleton } from '../../components/ui/Skeleton.jsx';
 import { BASE_UNIT_OPTIONS, CUISINE_OPTIONS, DIET_TAG_OPTIONS, SOURCE_KIND_OPTIONS, STATUS_LABELS } from '../../constants/foodOptions.js';
-import { ImageField } from '../../components/ui/ImageField.jsx';
+import { ImageField, savePendingImage } from '../../components/ui/ImageField.jsx';
 import { useAsync } from '../../hooks/useAsync.js';
 import { useAuth } from '../../hooks/useAuth.js';
 import { createFood, getFood, listFoodCategories, setFoodPublished, updateFood } from '../../services/adminService.js';
@@ -153,6 +153,7 @@ export default function FoodFormPage() {
   const { can } = useAuth();
   const navigate = useNavigate();
   const [publishing, setPublishing] = useState(false);
+  const [pending, setPending] = useState(null); // picture chosen on the Add form, uploaded right after the food is created
 
   const { data, error, loading, reload } = useAsync(
     async () => ({ categories: await listFoodCategories(), food: id ? await getFood(id) : null }),
@@ -197,13 +198,19 @@ export default function FoodFormPage() {
             )}
           </div>
           {data.categories.length === 0 && <p className="mt-4 rounded-xl bg-brand-50 px-4 py-3 text-sm text-brand-800">Create a food category first.</p>}
-          {!isNew && <ImageField kind="food" id={data.food.id} image={data.food.image?.url} name={data.food.name} readOnly={!can('nutrition.update')} />}
+          {isNew
+            ? <ImageField kind="food" name="this food" pending={pending} onPick={setPending} readOnly={!can('nutrition.update')} />
+            : <ImageField kind="food" id={data.food.id} image={data.food.image?.url} name={data.food.name} readOnly={!can('nutrition.update')} />}
           <FoodForm
             key={data.food?.updatedAt ?? 'new'}
             food={data.food}
             categories={data.categories}
             readOnly={!isNew && !can('nutrition.update')}
-            onSaved={(saved) => (isNew ? navigate(`/foods/${saved.id}`, { replace: true }) : reload())}
+            onSaved={async (saved) => {
+              if (!isNew) return reload();
+              await savePendingImage('food', saved.id, pending);
+              navigate(`/foods/${saved.id}`, { replace: true });
+            }}
           />
         </>
       )}

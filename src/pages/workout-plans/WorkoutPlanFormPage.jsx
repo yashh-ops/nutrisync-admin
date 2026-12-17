@@ -12,7 +12,7 @@ import { Select } from '../../components/ui/Select.jsx';
 import { Skeleton } from '../../components/ui/Skeleton.jsx';
 import { STATUS_LABELS } from '../../constants/foodOptions.js';
 import { DIFFICULTY_LABELS, GOAL_LABELS, MEASUREMENT_LABELS, toOptions } from '../../constants/workoutOptions.js';
-import { ImageField } from '../../components/ui/ImageField.jsx';
+import { ImageField, savePendingImage } from '../../components/ui/ImageField.jsx';
 import { useAsync } from '../../hooks/useAsync.js';
 import { useAuth } from '../../hooks/useAuth.js';
 import { useDebounced } from '../../hooks/useDebounced.js';
@@ -158,6 +158,7 @@ export default function WorkoutPlanFormPage() {
   const { can } = useAuth();
   const navigate = useNavigate();
   const [publishing, setPublishing] = useState(false);
+  const [pending, setPending] = useState(null);
   const { data: plan, error, loading, reload } = useAsync(() => (id ? getWorkoutPlan(id) : Promise.resolve(null)), [id]);
 
   async function togglePublish() {
@@ -187,8 +188,14 @@ export default function WorkoutPlanFormPage() {
             </div>
             {!isNew && can('workouts.publish') && <Button variant="secondary" onClick={togglePublish} loading={publishing}>{plan.status === 'published' ? 'Unpublish' : 'Publish'}</Button>}
           </div>
-          {!isNew && <ImageField kind="workout-plan" id={plan.id} image={plan.image} name={plan.name} readOnly={!can('workouts.update')} />}
-          <PlanForm key={plan?.updatedAt ?? 'new'} plan={plan} readOnly={!isNew && !can('workouts.update')} onSaved={(saved) => (isNew ? navigate(`/workout-plans/${saved.id}`, { replace: true }) : reload())} />
+          {isNew
+            ? <ImageField kind="workout-plan" name="this workout plan" pending={pending} onPick={setPending} readOnly={!can('workouts.update')} />
+            : <ImageField kind="workout-plan" id={plan.id} image={plan.image} name={plan.name} readOnly={!can('workouts.update')} />}
+          <PlanForm key={plan?.updatedAt ?? 'new'} plan={plan} readOnly={!isNew && !can('workouts.update')} onSaved={async (saved) => {
+            if (!isNew) return reload();
+            await savePendingImage('workout-plan', saved.id, pending);
+            navigate(`/workout-plans/${saved.id}`, { replace: true });
+          }} />
         </>
       )}
     </div>

@@ -5,7 +5,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import { Button } from '../../components/ui/Button.jsx';
 import { Card } from '../../components/ui/Card.jsx';
 import { EmptyState } from '../../components/ui/EmptyState.jsx';
-import { ImageField } from '../../components/ui/ImageField.jsx';
+import { ImageField, savePendingImage } from '../../components/ui/ImageField.jsx';
 import { Input } from '../../components/ui/Input.jsx';
 import { Select } from '../../components/ui/Select.jsx';
 import { Skeleton } from '../../components/ui/Skeleton.jsx';
@@ -49,7 +49,7 @@ function RecipePicker({ onPick, disabled }) {
   );
 }
 
-function TemplateForm({ template, items: initialItems, readOnly }) {
+function TemplateForm({ template, items: initialItems, readOnly , pendingImage = null }) {
   const navigate = useNavigate();
   const [name, setName] = useState(template?.name ?? '');
   const [description, setDescription] = useState(template?.description ?? '');
@@ -94,6 +94,7 @@ function TemplateForm({ template, items: initialItems, readOnly }) {
       } else {
         const created = await createMealPlanTemplate(body);
         toast.success('Template created as a draft');
+        await savePendingImage('meal-plan-template', created.id, pendingImage);
         navigate(`/meal-plan-templates/${created.id}`, { replace: true });
       }
     } catch (error) {
@@ -182,6 +183,7 @@ export default function TemplateFormPage() {
   const { id } = useParams();
   const { can } = useAuth();
   const isNew = id === 'new';
+  const [pending, setPending] = useState(null); // picture chosen on the Add form, uploaded after the template is created
   const { data, error, loading, reload } = useAsync(() => (isNew ? Promise.resolve(null) : getMealPlanTemplate(id)), [id]);
 
   return (
@@ -190,10 +192,11 @@ export default function TemplateFormPage() {
       <h1 className="mt-2 text-2xl font-medium text-ink">{isNew ? 'Add template' : data?.template?.name ?? 'Template'}</h1>
       {data?.template && <p className="mt-1 text-sm text-muted">{STATUS_LABELS[data.template.status]} · average {data.template.averageDailyCalories || 0} kcal per planned day. Calories are calculated from the recipes.</p>}
       <div className="mt-6">
+        {isNew && <ImageField kind="meal-plan-template" name="this template" pending={pending} onPick={setPending} readOnly={!can('nutrition.update')} />}
         {!isNew && data?.template && <ImageField kind="meal-plan-template" id={data.template.id} image={data.template.image} name={data.template.name} readOnly={!can('nutrition.update')} />}
         {loading && <div className="space-y-3" role="status" aria-label="Loading template"><Skeleton className="h-24 w-full" /><Skeleton className="h-24 w-full" /></div>}
         {error && <EmptyState title="Could not load this template" description={error.message}><Button onClick={reload}>Try again</Button></EmptyState>}
-        {!loading && !error && (isNew ? <TemplateForm readOnly={!can('nutrition.create')} /> : data && <TemplateForm key={data.template.id} template={data.template} items={data.editable} readOnly={!can('nutrition.update')} />)}
+        {!loading && !error && (isNew ? <TemplateForm readOnly={!can('nutrition.create')} pendingImage={pending} /> : data && <TemplateForm key={data.template.id} template={data.template} items={data.editable} readOnly={!can('nutrition.update')} />)}
       </div>
     </div>
   );

@@ -12,7 +12,7 @@ import { Select } from '../../components/ui/Select.jsx';
 import { Skeleton } from '../../components/ui/Skeleton.jsx';
 import { CUISINE_OPTIONS, DIET_TAG_OPTIONS, STATUS_LABELS } from '../../constants/foodOptions.js';
 import { MEAL_LABELS, MEAL_ORDER } from '../../constants/meals.js';
-import { ImageField } from '../../components/ui/ImageField.jsx';
+import { ImageField, savePendingImage } from '../../components/ui/ImageField.jsx';
 import { useAsync } from '../../hooks/useAsync.js';
 import { useAuth } from '../../hooks/useAuth.js';
 import { useDebounced } from '../../hooks/useDebounced.js';
@@ -165,6 +165,7 @@ export default function RecipeFormPage() {
   const { can } = useAuth();
   const navigate = useNavigate();
   const [publishing, setPublishing] = useState(false);
+  const [pending, setPending] = useState(null);
   const { data: recipe, error, loading, reload } = useAsync(() => (id ? getRecipe(id) : Promise.resolve(null)), [id]);
 
   async function togglePublish() {
@@ -204,12 +205,18 @@ export default function RecipeFormPage() {
             </div>
             {!isNew && can('nutrition.publish') && <Button variant="secondary" onClick={togglePublish} loading={publishing}>{recipe.status === 'published' ? 'Unpublish' : 'Publish'}</Button>}
           </div>
-          {!isNew && <ImageField kind="recipe" id={recipe.id} image={recipe.image?.url} name={recipe.name} readOnly={!can('nutrition.update')} />}
+          {isNew
+            ? <ImageField kind="recipe" name="this recipe" pending={pending} onPick={setPending} readOnly={!can('nutrition.update')} />
+            : <ImageField kind="recipe" id={recipe.id} image={recipe.image?.url} name={recipe.name} readOnly={!can('nutrition.update')} />}
           <RecipeForm
             key={recipe?.updatedAt ?? 'new'}
             recipe={recipe}
             readOnly={!isNew && !can('nutrition.update')}
-            onSaved={(saved) => (isNew ? navigate(`/recipes/${saved.id}`, { replace: true }) : reload())}
+            onSaved={async (saved) => {
+              if (!isNew) return reload();
+              await savePendingImage('recipe', saved.id, pending);
+              navigate(`/recipes/${saved.id}`, { replace: true });
+            }}
           />
         </>
       )}

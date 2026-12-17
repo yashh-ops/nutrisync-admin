@@ -2,7 +2,7 @@ import { useEffect, useId, useRef, useState } from 'react';
 import toast from 'react-hot-toast';
 import { Button } from '../../components/ui/Button.jsx';
 import { Input } from '../../components/ui/Input.jsx';
-import { ImageField } from '../../components/ui/ImageField.jsx';
+import { ImageField, savePendingImage } from '../../components/ui/ImageField.jsx';
 import { Select } from '../../components/ui/Select.jsx';
 import { isSafeLink } from '../../constants/contentTypes.js';
 import { createContent, updateContent } from '../../services/adminService.js';
@@ -50,6 +50,7 @@ export default function ContentFormDialog({ open, type, item, onClose, onSaved, 
   const [values, setValues] = useState(() => emptyValues(type, item));
   const [errors, setErrors] = useState({});
   const [saving, setSaving] = useState(false);
+  const [pending, setPending] = useState(null); // picture chosen while creating, uploaded right after the banner is saved
 
   useEffect(() => {
     const dialog = ref.current;
@@ -57,6 +58,7 @@ export default function ContentFormDialog({ open, type, item, onClose, onSaved, 
     if (open) {
       setValues(emptyValues(type, item));
       setErrors({});
+      setPending(null);
       if (!dialog.open) dialog.showModal();
     } else if (dialog.open) dialog.close();
   }, [open, type, item]);
@@ -77,7 +79,10 @@ export default function ContentFormDialog({ open, type, item, onClose, onSaved, 
     setSaving(true);
     try {
       if (item) await updateContent(item.id, body);
-      else await createContent({ type: type.value, ...body });
+      else {
+        const created = await createContent({ type: type.value, ...body });
+        if (type.image) await savePendingImage('content', created.id, pending);
+      }
       toast.success(item ? 'Saved' : 'Created as a draft. Publish it when you are ready.');
       onSaved();
     } catch (error) {
@@ -98,7 +103,7 @@ export default function ContentFormDialog({ open, type, item, onClose, onSaved, 
     >
       <h2 id={titleId} className="text-xl font-medium text-ink">{item ? `Edit ${type.singular}` : `Add ${type.singular}`}</h2>
       <form onSubmit={submit} noValidate className="mt-4 space-y-4">
-        {type.image && (item ? <ImageField kind="content" id={item.id} image={item.image?.url} name={item.title} onChanged={onImageChanged} ratio="aspect-[16/9]" label="Picture" /> : <p className="rounded-lg bg-cream px-3 py-2 text-sm text-muted ring-1 ring-line">Save this first, then reopen it to add a picture.</p>)}
+        {type.image && (item ? <ImageField kind="content" id={item.id} image={item.image?.url} name={item.title} onChanged={onImageChanged} ratio="aspect-[16/9]" label="Picture" /> : <ImageField kind="content" name="this banner" pending={pending} onPick={setPending} ratio="aspect-[16/9]" label="Picture" />)}
         {errors.root && <p role="alert" className="rounded-xl bg-danger-soft px-4 py-3 text-sm text-danger-dark">{errors.root}</p>}
         {type.slots && <Select label={type.slotLabel} options={type.slots} value={values.slot} onChange={set('slot')} error={errors.slot} disabled={Boolean(item) && (type.value === 'seo' || type.value === 'hero')} />}
         <Input label={type.titleLabel} value={values.title} onChange={set('title')} error={errors.title} hint={`Up to ${type.titleMax} characters. Plain text only.`} />

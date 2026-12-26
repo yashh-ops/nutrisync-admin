@@ -68,7 +68,7 @@ export default function ExercisesPage() {
         {can('workouts.create') && <ButtonLink to="/exercises/new">Add exercise</ButtonLink>}
       </div>
 
-      <div className="mt-6 grid gap-3 sm:grid-cols-3">
+      <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
         <div>
           <label htmlFor="exercise-search" className="mb-1.5 block text-sm font-medium text-ink">Search</label>
           <input id="exercise-search" type="search" value={search} onChange={change(setSearch)} placeholder="Exercise name" className="w-full rounded-xl border border-line bg-card px-4 py-2.5 text-sm" />

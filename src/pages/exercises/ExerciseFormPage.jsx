@@ -39,7 +39,7 @@ function ExerciseForm({ exercise, readOnly, onSaved }) {
   const checks = (name, labels, legend, columns = 'sm:grid-cols-4') => (
     <fieldset>
       <legend className="text-sm font-medium text-ink">{legend}</legend>
-      <div className={`mt-2 grid gap-2 ${columns}`}>
+      <div className={`mt-2 grid grid-cols-1 gap-2 ${columns}`}>
         {Object.entries(labels).map(([value, label]) => (
           <label key={value} className="flex items-center gap-2 text-sm">
             <input type="checkbox" value={value} className="h-4 w-4 rounded border-line accent-brand-700" {...register(name)} />{label}
@@ -62,7 +62,7 @@ function ExerciseForm({ exercise, readOnly, onSaved }) {
             <textarea id="exercise-description" rows={2} className="w-full rounded-xl border border-line bg-card px-4 py-2.5 text-sm" {...register('description')} />
             {errors.description && <p role="alert" className="mt-1.5 text-xs text-danger">{errors.description.message}</p>}
           </div>
-          <div className="grid gap-4 sm:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
             <Select label="Type" options={toOptions(CATEGORY_LABELS)} {...register('category')} />
             <Select label="Difficulty" options={toOptions(DIFFICULTY_LABELS)} {...register('difficulty')} />
             <Select label="Measured by" options={toOptions(MEASUREMENT_LABELS)} hint="Decides which fields plans and workout logs use." {...register('measurementType')} />

@@ -7,7 +7,7 @@ const whole = (label, min, max) =>
 export const recipeFormSchema = z.object({
   name: z.string().trim().min(2, 'Enter a name').max(120, 'Use at most 120 characters'),
   description: z.string().trim().max(1000, 'Use at most 1000 characters'),
-  cuisine: z.enum(['indian', 'international']),
+  cuisine: z.enum(['indian', 'international', 'italian', 'mexican', 'chinese', 'japanese', 'thai', 'korean', 'mediterranean', 'middle_eastern', 'american', 'french']),
   mealTypes: z.array(z.string()).min(1, 'Choose at least one meal type'),
   servings: whole('servings', 1, 50),
   prepMinutes: whole('prep time', 0, 1440),

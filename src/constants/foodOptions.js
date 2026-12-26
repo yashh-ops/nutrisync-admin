@@ -1,6 +1,16 @@
 export const CUISINE_OPTIONS = [
   { value: 'indian', label: 'Indian' },
-  { value: 'international', label: 'International' },
+  { value: 'international', label: 'International (other)' },
+  { value: 'italian', label: 'Italian' },
+  { value: 'mexican', label: 'Mexican' },
+  { value: 'chinese', label: 'Chinese' },
+  { value: 'japanese', label: 'Japanese' },
+  { value: 'thai', label: 'Thai' },
+  { value: 'korean', label: 'Korean' },
+  { value: 'mediterranean', label: 'Mediterranean' },
+  { value: 'middle_eastern', label: 'Middle Eastern' },
+  { value: 'american', label: 'American' },
+  { value: 'french', label: 'French' },
 ];
 export const BASE_UNIT_OPTIONS = [
   { value: 'g', label: 'per 100 g (solid foods)' },

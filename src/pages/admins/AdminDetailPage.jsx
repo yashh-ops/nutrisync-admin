@@ -117,7 +117,7 @@ export default function AdminDetailPage() {
         <>
           <h1 className="mt-4 text-2xl font-medium text-ink">{data.target.name}</h1>
           <p className="mt-1 text-sm text-muted">{data.target.email}</p>
-          <dl className="mt-4 grid gap-3 text-sm sm:grid-cols-3">
+          <dl className="mt-4 grid grid-cols-1 gap-3 text-sm sm:grid-cols-3">
             <div><dt className="text-muted">Role</dt><dd className="font-medium text-ink">{roleLabel(data.target.role)}</dd></div>
             <div><dt className="text-muted">Status</dt><dd className="font-medium text-ink">{data.target.isActive ? 'Active' : 'Deactivated'}</dd></div>
             <div><dt className="text-muted">Last sign-in</dt><dd className="font-medium text-ink">{formatDateTime(data.target.lastLoginAt)}</dd></div>

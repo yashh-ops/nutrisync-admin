@@ -53,7 +53,7 @@ function FoodForm({ food, categories, readOnly, onSaved }) {
         <Card className="space-y-4">
           <h2 className="text-xl font-medium text-ink">Basics</h2>
           <Input label="Name" error={errors.name?.message} {...register('name')} />
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <Select label="Category" error={errors.category?.message} options={[{ value: '', label: 'Choose a category' }, ...categories.map((c) => ({ value: c.id, label: c.name }))]} {...register('category')} />
             <Select label="Cuisine" options={CUISINE_OPTIONS} {...register('cuisine')} />
           </div>
@@ -66,7 +66,7 @@ function FoodForm({ food, categories, readOnly, onSaved }) {
           <fieldset>
             <legend className="text-sm font-medium text-ink">Suits these diets</legend>
             <p className="mt-1 text-xs text-muted">Editorial tags. Customers should still check labels for allergies.</p>
-            <div className="mt-2 grid gap-2 sm:grid-cols-3">
+            <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-3">
               {DIET_TAG_OPTIONS.map(({ value, label }) => (
                 <label key={value} className="flex items-center gap-2 text-sm">
                   <input type="checkbox" value={value} className="h-4 w-4 rounded border-line accent-brand-700" {...register('dietTags')} />
@@ -80,7 +80,7 @@ function FoodForm({ food, categories, readOnly, onSaved }) {
         <Card className="space-y-4">
           <h2 className="text-xl font-medium text-ink">Nutrition</h2>
           <Select label="Values are" options={BASE_UNIT_OPTIONS} {...register('baseUnit')} />
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             {num('calories', 'Calories (kcal)')}
             {num('proteinG', 'Protein (g)')}
             {num('carbsG', 'Total carbohydrates (g, including fibre)')}

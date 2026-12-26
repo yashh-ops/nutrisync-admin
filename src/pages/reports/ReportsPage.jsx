@@ -97,7 +97,7 @@ export default function ReportsPage() {
         <p className="mt-1 text-sm text-muted">Totals across all users. Nothing here is about an individual, and popular-item lists hide anything used by fewer than 3 people.</p>
       </div>
 
-      <Card className="grid gap-3 sm:grid-cols-3">
+      <Card className="grid grid-cols-1 gap-3 sm:grid-cols-3">
         <Select label="Report" value={report} onChange={(e) => setReport(e.target.value)} options={REPORTS} className="sm:col-span-3" />
         <Input label="From" type="date" value={from} onChange={(e) => setFrom(e.target.value)} />
         <Input label="To" type="date" value={to} onChange={(e) => setTo(e.target.value)} />
@@ -117,7 +117,7 @@ export default function ReportsPage() {
             <p className="mt-2 text-muted">{current.definition}</p>
           </details>
           {current.summary.length > 0 && (
-            <dl className="grid gap-3 sm:grid-cols-3">
+            <dl className="grid grid-cols-1 gap-3 sm:grid-cols-3">
               {current.summary.map((item) => <div key={item.label} className="rounded-2xl border border-line bg-card px-4 py-3 shadow-soft"><dt className="text-xs text-muted">{item.label}</dt><dd className="mt-0.5 text-xl font-bold text-ink">{item.value.toLocaleString()}</dd></div>)}
             </dl>
           )}

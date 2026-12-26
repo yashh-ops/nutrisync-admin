@@ -97,7 +97,7 @@ export default function UserDetailPage() {
 
           <Card as="section" aria-labelledby="account-title">
             <h2 id="account-title" className="text-xl font-medium text-ink">Account</h2>
-            <dl className="mt-3 grid gap-3 text-sm sm:grid-cols-3">
+            <dl className="mt-3 grid grid-cols-1 gap-3 text-sm sm:grid-cols-3">
               <div><dt className="text-muted">Joined</dt><dd className="font-medium text-ink">{formatDate(user.createdAt)}</dd></div>
               <div><dt className="text-muted">Setup finished</dt><dd className="font-medium text-ink">{user.onboardingCompleted ? 'Yes' : 'No'}</dd></div>
               <div><dt className="text-muted">Status</dt><dd className="font-medium text-ink">{USER_STATUS_LABELS[user.status]}</dd></div>
@@ -110,7 +110,7 @@ export default function UserDetailPage() {
               <p className="mt-1 text-sm text-muted">
                 {activity.hasLoggedData ? `Last logged something on ${formatDate(activity.lastActivityDate)}.` : 'This person has not logged anything yet, so there is nothing to measure.'}
               </p>
-              <dl className="mt-3 grid gap-3 sm:grid-cols-4">
+              <dl className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-4">
                 {[['Days with food logged', activity.last30Days.daysWithFoodLogged], ['Days with water logged', activity.last30Days.daysWithWaterLogged], ['Workouts completed', activity.last30Days.workoutsCompleted], ['Measurements logged', activity.last30Days.measurementsLogged]].map(([label, value]) => (
                   <div key={label} className="rounded-xl bg-cream px-3 py-3"><dt className="text-xs text-muted">{label}</dt><dd className="text-xl font-bold text-ink">{value}</dd><dd className="text-xs text-muted">last 30 days</dd></div>
                 ))}

@@ -73,7 +73,7 @@ export default function FoodsPage() {
         {can('nutrition.create') && <ButtonLink to="/foods/new">Add food</ButtonLink>}
       </div>
 
-      <div className="mt-6 grid gap-3 sm:grid-cols-3">
+      <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
         <div>
           <label htmlFor="food-search" className="mb-1.5 block text-sm font-medium text-ink">Search</label>
           <input id="food-search" type="search" value={search} onChange={filterChange(setSearch)} placeholder="Name or alias"

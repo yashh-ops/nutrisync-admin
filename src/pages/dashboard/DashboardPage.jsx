@@ -98,7 +98,7 @@ export default function DashboardPage() {
       {statCards.length > 0 && <dl className="grid grid-cols-2 gap-4 lg:grid-cols-4">{statCards.map((c) => <StatCard key={c.label} {...c} />)}</dl>}
 
       {(users || content) && (
-        <div className="grid gap-6 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
           {users && (
             <div className={content ? 'lg:col-span-2' : 'lg:col-span-3'}>
               <ChartFrame

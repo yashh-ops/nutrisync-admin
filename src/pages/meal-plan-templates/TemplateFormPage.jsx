@@ -135,7 +135,7 @@ function TemplateForm({ template, items: initialItems, readOnly , pendingImage =
 
         <Card className="space-y-4">
           <h2 className="text-xl font-medium text-ink">Add a meal</h2>
-          <div className="grid gap-3 sm:grid-cols-3">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
             <Select label="Day" value={day} onChange={(e) => setDay(e.target.value)} options={DAY_OPTIONS} />
             <Select label="Meal" value={mealType} onChange={(e) => setMealType(e.target.value)} options={MEAL_OPTIONS} />
             <Input label="Servings" type="number" step="any" inputMode="decimal" value={servings} onChange={(e) => setServings(e.target.value)} />

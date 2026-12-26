@@ -8,7 +8,7 @@ export default function PermissionMatrix({ permissions, defaults, selected, onTo
       {groupPermissions(permissions).map(({ module, items }) => (
         <fieldset key={module} className="rounded-xl border border-line p-4">
           <legend className="px-2 text-sm font-semibold text-ink">{moduleLabel(module)}</legend>
-          <div className="grid gap-1 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-1 sm:grid-cols-2">
             {items.map((permission) => {
               const checked = selected.has(permission);
               const isDefault = defaults.includes(permission);

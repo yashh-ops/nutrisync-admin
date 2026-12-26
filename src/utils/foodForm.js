@@ -11,7 +11,7 @@ export const foodFormSchema = z
   .object({
     name: z.string().trim().min(2, 'Enter a name').max(120, 'Use at most 120 characters'),
     category: z.string().min(1, 'Choose a category'),
-    cuisine: z.enum(['indian', 'international']),
+    cuisine: z.enum(['indian', 'international', 'italian', 'mexican', 'chinese', 'japanese', 'thai', 'korean', 'mediterranean', 'middle_eastern', 'american', 'french']),
     baseUnit: z.enum(['g', 'ml']),
     description: z.string().trim().max(500, 'Use at most 500 characters'),
     aliasesText: z.string().max(700),

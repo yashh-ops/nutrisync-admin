@@ -123,7 +123,7 @@ export default function ContentFormDialog({ open, type, item, onClose, onSaved, 
         )}
         <Input label="Sort order" type="number" inputMode="numeric" value={values.sortOrder} onChange={set('sortOrder')} error={errors.sortOrder} hint="Lower numbers appear first." />
         {type.schedule && (
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <Input label="Show from (optional)" type="datetime-local" value={values.startsAt} onChange={set('startsAt')} error={errors.startsAt} />
             <Input label="Show until (optional)" type="datetime-local" value={values.endsAt} onChange={set('endsAt')} error={errors.endsAt} />
           </div>

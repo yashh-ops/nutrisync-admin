@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { videoFieldRule } from './youtube.js';
 
 export const exerciseFormSchema = z.object({
   name: z.string().trim().min(2, 'Enter a name').max(100, 'Use at most 100 characters'),
@@ -9,20 +10,21 @@ export const exerciseFormSchema = z.object({
   muscleGroups: z.array(z.string()).min(1, 'Choose at least one muscle group').max(5, 'Choose at most 5'),
   equipment: z.array(z.string()).min(1, 'Choose at least one (or "No equipment")').max(4, 'Choose at most 4'),
   instructions: z.array(z.object({ text: z.string().trim().min(1, 'Write the step or remove it').max(400, 'Use at most 400 characters') })).min(1, 'Add at least one step').max(15, 'Use at most 15 steps'),
+  videoId: z.string().trim().max(300).refine(videoFieldRule, 'Use a YouTube link or the 11-character video ID'),
   mediaUrl: z.string().trim().max(500).refine((url) => url === '' || /^https:\/\/\S+$/i.test(url), 'Use a link that starts with https://'),
 });
 
 export const emptyExercise = {
   name: '', description: '', category: 'strength', difficulty: 'beginner', measurementType: 'reps',
-  muscleGroups: [], equipment: [], instructions: [{ text: '' }], mediaUrl: '',
+  muscleGroups: [], equipment: [], instructions: [{ text: '' }], mediaUrl: '', videoId: '',
 };
 
 export const exerciseToForm = (e) => ({
   name: e.name, description: e.description ?? '', category: e.category, difficulty: e.difficulty, measurementType: e.measurementType,
-  muscleGroups: e.muscleGroups, equipment: e.equipment, instructions: e.instructions.map((text) => ({ text })), mediaUrl: e.mediaUrl ?? '',
+  muscleGroups: e.muscleGroups, equipment: e.equipment, instructions: e.instructions.map((text) => ({ text })), mediaUrl: e.mediaUrl ?? '', videoId: e.videoId ?? '',
 });
 
 export const formToBody = (v) => ({
   name: v.name, description: v.description, category: v.category, difficulty: v.difficulty, measurementType: v.measurementType,
-  muscleGroups: v.muscleGroups, equipment: v.equipment, instructions: v.instructions.map((s) => s.text), mediaUrl: v.mediaUrl,
+  muscleGroups: v.muscleGroups, equipment: v.equipment, instructions: v.instructions.map((s) => s.text), mediaUrl: v.mediaUrl, videoId: v.videoId,
 });

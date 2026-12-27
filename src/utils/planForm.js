@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { videoFieldRule } from './youtube.js';
 
 const blank = (v) => v === '' || v === null || v === undefined || Number.isNaN(v);
 const optionalWhole = (min, max, label) =>
@@ -33,13 +34,14 @@ export const planFormSchema = z.object({
   goal: z.enum(['general_fitness', 'strength', 'muscle_building', 'endurance']),
   difficulty: z.enum(['beginner', 'intermediate', 'advanced']),
   weeks: requiredWhole(1, 52, 'Enter weeks'),
+  videoId: z.string().trim().max(300).refine(videoFieldRule, 'Use a YouTube link or the 11-character video ID'),
   days: z
     .array(z.object({ name: z.string().trim().min(1, 'Name the day').max(60, 'Use at most 60 characters'), exercises: z.array(entrySchema).min(1, 'Add at least one exercise').max(20, 'Use at most 20 exercises') }))
     .min(1, 'Add at least one day')
     .max(7, 'Use at most 7 days'),
 });
 
-export const emptyPlan = { name: '', description: '', goal: 'general_fitness', difficulty: 'beginner', weeks: 4, days: [{ name: 'Day 1', exercises: [] }] };
+export const emptyPlan = { name: '', description: '', goal: 'general_fitness', difficulty: 'beginner', weeks: 4, videoId: '', days: [{ name: 'Day 1', exercises: [] }] };
 
 export const newEntry = (exercise) => ({
   exercise: exercise.id, exerciseName: exercise.name, measurementType: exercise.measurementType,
@@ -49,7 +51,7 @@ export const newEntry = (exercise) => ({
 
 export function planToForm(plan) {
   return {
-    name: plan.name, description: plan.description ?? '', goal: plan.goal, difficulty: plan.difficulty, weeks: plan.weeks,
+    name: plan.name, description: plan.description ?? '', goal: plan.goal, difficulty: plan.difficulty, weeks: plan.weeks, videoId: plan.videoId ?? '',
     days: plan.days.map((day) => ({
       name: day.name,
       exercises: day.exercises.map((e) => ({
@@ -67,7 +69,7 @@ export function planToForm(plan) {
 // Only the fields that fit the exercise's measurement type are sent, so stray values can never reach the API.
 export function formToBody(v) {
   return {
-    name: v.name, description: v.description, goal: v.goal, difficulty: v.difficulty, weeks: v.weeks,
+    name: v.name, description: v.description, goal: v.goal, difficulty: v.difficulty, weeks: v.weeks, videoId: v.videoId,
     days: v.days.map((day) => ({
       name: day.name,
       exercises: day.exercises.map((e) => {

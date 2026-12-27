@@ -8,6 +8,7 @@ import { Button } from '../../components/ui/Button.jsx';
 import { Card } from '../../components/ui/Card.jsx';
 import { EmptyState } from '../../components/ui/EmptyState.jsx';
 import { Input } from '../../components/ui/Input.jsx';
+import { VideoField } from '../../components/ui/VideoField.jsx';
 import { Select } from '../../components/ui/Select.jsx';
 import { Skeleton } from '../../components/ui/Skeleton.jsx';
 import { STATUS_LABELS } from '../../constants/foodOptions.js';
@@ -20,7 +21,7 @@ import { emptyExercise, exerciseFormSchema, exerciseToForm, formToBody } from '.
 
 function ExerciseForm({ exercise, readOnly, onSaved }) {
   const form = useForm({ resolver: zodResolver(exerciseFormSchema), defaultValues: exercise ? exerciseToForm(exercise) : emptyExercise });
-  const { register, handleSubmit, control, setError, formState: { errors, isSubmitting, isDirty } } = form;
+  const { register, handleSubmit, control, setError, watch, formState: { errors, isSubmitting, isDirty } } = form;
   const steps = useFieldArray({ control, name: 'instructions' });
 
   async function onSubmit(values) {
@@ -86,6 +87,7 @@ function ExerciseForm({ exercise, readOnly, onSaved }) {
             </div>
           ))}
           {steps.fields.length < 15 && <Button variant="secondary" size="sm" onClick={() => steps.append({ text: '' })}><Plus className="h-4 w-4" aria-hidden="true" /> Add step</Button>}
+          <VideoField value={watch('videoId')} error={errors.videoId?.message} registration={register('videoId')} readOnly={readOnly} />
           <Input label="Demonstration link (optional)" type="url" inputMode="url" hint="An https link to a photo or video. Customers see it as a link that opens in a new tab." error={errors.mediaUrl?.message} {...register('mediaUrl')} />
         </Card>
       </fieldset>

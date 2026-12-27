@@ -8,6 +8,7 @@ import { Button } from '../../components/ui/Button.jsx';
 import { Card } from '../../components/ui/Card.jsx';
 import { EmptyState } from '../../components/ui/EmptyState.jsx';
 import { Input } from '../../components/ui/Input.jsx';
+import { VideoField } from '../../components/ui/VideoField.jsx';
 import { Select } from '../../components/ui/Select.jsx';
 import { Skeleton } from '../../components/ui/Skeleton.jsx';
 import { STATUS_LABELS } from '../../constants/foodOptions.js';
@@ -95,7 +96,7 @@ function DayEditor({ control, register, errors, dayIndex, onRemoveDay, canRemove
 
 function PlanForm({ plan, readOnly, onSaved }) {
   const form = useForm({ resolver: zodResolver(planFormSchema), defaultValues: plan ? planToForm(plan) : emptyPlan });
-  const { register, handleSubmit, control, setError, formState: { errors, isSubmitting, isDirty } } = form;
+  const { register, handleSubmit, control, setError, watch, formState: { errors, isSubmitting, isDirty } } = form;
   const days = useFieldArray({ control, name: 'days' });
 
   async function onSubmit(values) {
@@ -127,6 +128,7 @@ function PlanForm({ plan, readOnly, onSaved }) {
             <Select label="Difficulty" options={toOptions(DIFFICULTY_LABELS)} {...register('difficulty')} />
             <Input label="Length (weeks)" type="number" inputMode="numeric" error={errors.weeks?.message} {...register('weeks')} />
           </div>
+          <VideoField value={watch('videoId')} error={errors.videoId?.message} registration={register('videoId')} readOnly={readOnly} />
         </Card>
 
         <div>

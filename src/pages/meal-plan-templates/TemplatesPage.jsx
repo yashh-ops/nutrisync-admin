@@ -100,6 +100,7 @@ export default function TemplatesPage() {
                     <td className="px-5 py-3"><span className={`rounded px-2.5 py-0.5 text-xs ${t.status === 'published' ? 'bg-brand-100 text-brand-800' : 'bg-cream text-muted ring-1 ring-line'}`}>{STATUS_LABELS[t.status]}</span></td>
                     <td className="px-5 py-3">
                       <div className="flex justify-end gap-2">
+                        <ButtonLink to={`/meal-plan-templates/${t.id}`} variant="secondary" size="sm">Edit</ButtonLink>
                         {can('nutrition.publish') && <Button variant="secondary" size="sm" onClick={() => togglePublish(t)}>{t.status === 'published' ? 'Unpublish' : 'Publish'}</Button>}
                         {can('nutrition.delete') && <Button variant="danger" size="sm" onClick={() => setPendingDelete(t)}>Delete</Button>}
                       </div>

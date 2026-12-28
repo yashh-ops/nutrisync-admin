@@ -126,6 +126,7 @@ export default function FoodsPage() {
                     </td>
                     <td className="px-5 py-3">
                       <div className="flex justify-end gap-2">
+                        <ButtonLink to={`/foods/${food.id}`} variant="secondary" size="sm">Edit</ButtonLink>
                         {can('nutrition.publish') && (
                           <Button variant="secondary" size="sm" onClick={() => togglePublish(food)}>
                             {food.status === 'published' ? 'Unpublish' : 'Publish'}

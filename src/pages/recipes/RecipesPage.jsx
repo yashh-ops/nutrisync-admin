@@ -107,6 +107,7 @@ export default function RecipesPage() {
                     </td>
                     <td className="px-5 py-3">
                       <div className="flex justify-end gap-2">
+                        <ButtonLink to={`/recipes/${recipe.id}`} variant="secondary" size="sm">Edit</ButtonLink>
                         {can('nutrition.publish') && <Button variant="secondary" size="sm" onClick={() => togglePublish(recipe)}>{recipe.status === 'published' ? 'Unpublish' : 'Publish'}</Button>}
                         {can('nutrition.delete') && <Button variant="danger" size="sm" onClick={() => setPendingDelete(recipe)}>Delete</Button>}
                       </div>
